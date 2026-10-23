@@ -1,6 +1,6 @@
 ---
 name: xiangyu-workflow
-description: "Use when the user wants to start, resume, or dispatch any paper or research deliverable — writing a paper, 写论文, 写数模/数学建模, 竞赛论文, 文献综述, 开题报告, 课程论文, 从已有资料写论文, 写sci, 投稿, 改论文, 审稿意见, or asks 现在做到哪一步 / 继续上次 / xiangyu workflow. Also use when the user names a workstream explicitly (论文 / 数模 / 综述 / 开题 / 课程 / 已有资料)."
+description: "Use when the user wants to start, resume, or dispatch any paper or research deliverable — writing a paper, 写论文, 写数模/数学建模, 竞赛论文, 文献综述, 开题报告, 课程论文, 课程报告, 从已有资料写论文, 写sci, 投稿, 改论文, 审稿意见, 找idea/选题, 跑实验出图, 模拟审稿, 市调/问卷, 软著材料, 专利交底书, or asks 现在做到哪一步 / 继续上次 / xiangyu workflow. Also use when the user names a workstream explicitly (论文 / 数模 / 综述 / 开题 / 课程 / 已有资料)."
 ---
 
 # xiangyu-workflow — 工作流调度台
@@ -9,7 +9,7 @@ description: "Use when the user wants to start, resume, or dispatch any paper or
 
 一套常驻本机的工作流调度层。用户说「写数模」「写论文」「继续上次」,它负责选工作流、报进度、要确认、跑步骤、卡质量、落盘状态。
 
-工作流本身不重复实现已有能力,而是把现有技能编排成一条有依赖、有闸门、有记忆的流水线。
+每条工作流自带步骤说明、产物、闸门和依赖,不依赖其他技能包,把一件交付物编排成有依赖、有闸门、有记忆的流水线。
 
 
 ## 1. 三条核心原则
@@ -35,6 +35,15 @@ description: "Use when the user wants to start, resume, or dispatch any paper or
 | W7 | 数据与图表 | `workflows/data-figures.md` | 跑数据分析、出图、改图 |
 | W8 | 审稿与返修 | `workflows/review-rebuttal.md` | 审稿意见、rebuttal、返修、被拒了 |
 | W9 | 全流程 | `workflows/full-pipeline.md` | 从零到投稿、全流程 |
+| W10 | 想法发现 | `workflows/idea-discovery.md` | 没想好做什么、帮我找 idea、选题 |
+| W11 | 实验桥接 | `workflows/experiment-bridge.md` | 按计划跑实验、写代码出结果和图 |
+| W12 | 自动审稿循环 | `workflows/auto-review.md` | 先审一遍再改、模拟审稿、改到能投 |
+| W13 | 市场调研 | `workflows/survey-market.md` | 市调、问卷、市场调研报告 |
+| W14 | 软著登记材料 | `workflows/copyright-material.md` | 软著、软件著作权、申请资料 |
+| W15 | 专利交底书 | `workflows/patent-disclosure.md` | 交底书、专利、技术交底 |
+| W16 | 课程报告 | `workflows/course-report.md` | 课程报告、实验报告、课设报告 |
+
+选数模类赛事时,先查 `references/competitions.md` 确定步骤链、语言和页数默认值。W5 与 W16 的区别:论文以论证为主,报告以事实为主。
 
 认不出属于哪条时,先问用户一句要交什么、交给谁、什么时候,再选。不要硬套。
 
@@ -149,6 +158,9 @@ description: "Use when the user wants to start, resume, or dispatch any paper or
 ## 10. 文件
 
 - `references/protocol.md` — 状态文件 schema、记忆段格式、质量闸写法
+- `references/engine-design.md` — 检查点类型、失败接力、自动恢复护栏、版本快照等调度设计
+- `references/quality-checks.md` — 闸门可引用的检查类别:数值可追溯、格式残留、引用真实性等
+- `references/competitions.md` — 数模与统计类赛事目录(步骤链、语言、默认页数)
 - `workflows/*.md` — 每类工作流的步骤、依赖、闸门
 - `scripts/check_state.py` — 只读校验,输出进度摘要
 
