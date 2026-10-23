@@ -9,7 +9,7 @@
 | 上游 | https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep |
 | 提交 | `23745b69a14880b5716d1773e5d20f5f1e6ab1d6`（2026-10-22） |
 | 许可 | MIT，© 2026 wanshuiyin，全文见 [`vendor/aris/LICENSE`](vendor/aris/LICENSE) |
-| 收录内容 | `vendor/aris/skills/`（86 个技能）、`vendor/aris/templates/`（模板） |
+| 收录内容 | `vendor/aris/skills/`（86 个技能）、`vendor/aris/templates/`（模板）、`vendor/aris/mcp-servers/`（审稿用 MCP 服务器） |
 
 **改动情况：原样复制，未作修改。** 每个文件都与上述提交逐字节一致，可用 `cmp` 复核。
 
@@ -24,9 +24,17 @@
 
 ### 运行时依赖（需另行准备）
 
-这些技能由上游设计为**Claude 执行、另一家族的模型审稿**。约 49 个技能调用名为 `codex` 的 MCP 服务器；另有技能依赖 `llm-chat`、`gemini-review`、`minimax-chat` 等服务器。这些服务器不在本仓库内，需要按上游 `SETUP_GUIDE.md` 自行注册并准备相应的订阅或 API 密钥。
+这些技能由上游设计为**Claude 执行、另一家族的模型审稿**。约 49 个技能调用名为 `codex` 的 MCP 服务器；另有技能依赖 `llm-chat`、`gemini-review`、`minimax-chat` 等服务器。这些服务器的源码在 `vendor/aris/mcp-servers/`，但**都需要本机未安装的外部组件或密钥**，未配置时相关技能在审稿环节会失败：
 
-未完成上述配置时，相关技能会在调用审稿模型时失败，其余步骤仍可运行。
+| 服务器 | 需要什么 |
+|---|---|
+| `codex`（codex-exec） | 安装 `codex` CLI 并完成 `codex login`（需 ChatGPT 订阅） |
+| `llm-chat` | 任意 OpenAI 兼容 API 的密钥与地址 |
+| `gemini-review` | Gemini 的密钥或 CLI |
+| `minimax-chat` | MiniMax 的密钥 |
+| `manual-review` | **不需要密钥**，在浏览器里手动把审稿提示词贴到另一家族模型 |
+
+未完成上述配置时，其余步骤仍可运行。
 
 ## 本仓库自有内容
 
