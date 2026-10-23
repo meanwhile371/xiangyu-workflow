@@ -38,4 +38,4 @@
 
 ## 本仓库自有内容
 
-`workflows/`、`references/`、`SKILL.md`、`README.md` 为本仓库原创（部分内容参考了 ARIS 的方法与 Modex-MH-Agent 的界面结构，均用中文重新撰写，未复制原文）。若与原作有出入，以原作为准。
+`workflows/`、`references/`、`SKILL.md`、`README.md` 为本仓库自行撰写的内容。其中部分方法参考了 ARIS，均用中文重新组织，未复制 ARIS 原文；ARIS 原文在 `vendor/aris/` 中单独保存。

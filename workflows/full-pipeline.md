@@ -32,9 +32,9 @@
 
 | 本流程步骤 | 实际执行 |
 |-----------|---------|
-| 1 | `idea-discovery.md` 步骤 1–4 |
+| 1 | `idea-discovery.md` 步骤 1–5 |
 | 2 | `literature-review.md` 步骤 1–2 + `idea-discovery.md` 步骤 3 |
-| 3–5 | `experiment-bridge.md` 步骤 1–3 |
+| 3–5 | `experiment-bridge.md` 步骤 1–5 |
 | 6 | 本文步骤 6(结果 → 主张) |
 | 7 | `data-figures.md` |
 | 8–9 | `paper-writing.md` 步骤 3–4 |
