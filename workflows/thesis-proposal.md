@@ -4,101 +4,241 @@
 
 学位论文开题、课题申报书、研究计划。用户说「开题」「开题报告」「proposal」「研究计划」。
 
+不适用:要写正文论文 → W1;只是查文献 → W3。
+
 ## 步骤
 
-1 of 4  背景与文献 → BACKGROUND.md
-2 of 4  研究问题与方案 → PROPOSAL.md
-3 of 4  技术路线图 → figures/技术路线.png
-4 of 4  导出 → PROPOSAL.docx
+```
+1 of 4  背景与文献     → BACKGROUND.md
+2 of 4  研究问题与方案  → PROPOSAL.md
+3 of 4  技术路线图     → figures/技术路线.png
+4 of 4  交付核对与导出  → 交付核对 + PROPOSAL.docx
+```
+
+预计 40–90 分钟(不含用户补材料的时间)。
 
 ## 各步骤
 
 ### 步骤 1 — 背景与文献
 
-产出 BACKGROUND.md: 领域现状、已有工作、遗留问题、本课题的切入口。
+**操作:**
 
-嵌入文献检索与验证逻辑:
+1. **问清三件事** — 开题报告的标准因学位和学科差异很大,先确认:
+   - 学位层次:本科 / 硕士 / 博士
+   - 学科:理工(重方法与实验)还是人文社科(重论证与材料)
+   - 学校模板:有无指定章节、字数、必填表(评议栏、进度表)
 
-1. PubMed 检索(医学/生物):
-   - 用 Biopython Entrez 模块
-   - esearch → 获取 PMID 列表
-   - efetch → 获取摘要和元数据
-   - 验证: 作者、年份、DOI 是否一致
+   拿不到模板就按通用结构写,并在交付时注明"未按学校模板核对"。
 
-2. arXiv 检索(数学/CS/物理):
-   - 用 HTTP API 查询
-   - 解析 XML 响应获取标题、作者、摘要
-   - 验证: arXiv ID 格式、作者列表
+2. **多源检索** — 按学科选渠道:
 
-3. CrossRef DOI 验证:
-   - 用 CrossRef API 验证 DOI 是否存在
-   - 检查标题、作者、年份是否匹配
-   - 获取正式引用格式
+   | 学科 | 主渠道 | 补充 |
+   |------|--------|------|
+   | 医学/生命 | PubMed、Web of Science | 临床试验注册库 |
+   | 理工/CS | arXiv、IEEE Xplore、ACM DL | 顶会论文集 |
+   | 人文社科 | 知网、万方、JSTOR | 专著与政策文件 |
+   | 交叉 | Scopus、Google Scholar | 领域年鉴 |
 
-4. Google Scholar 检索(通用):
-   - 用 scholarly 库(如已安装)
-   - 获取标题、作者、年份、引用数
-   - 交叉验证其他来源
+3. **逐条核验真实性** — 这是开题阶段最容易被抓的问题:
 
-最低要求: 15 篇文献,每篇必须包含标题、作者、年份,至少一个可验证的标识符(PMID/DOI/arXiv ID)。
+   - 用 DOI 打开,核对标题、作者、年份
+   - 无 DOI 的用完整标题在权威源检索,核对作者与出处
+   - 查不到的标 `未检索到`,删除或替换
+   - **禁止**根据记忆或摘要片段补全卷期页码
+
+4. **按"脉络"而非"清单"组织** — 不要十条文献并列。分成 3–5 条研究脉络,每条:该脉络解决了什么、代表工作、共识、分歧、未解问题。最后一条脉络的未解问题,就是你的切入口。
+
+5. **写成背景** — 结构:领域为什么重要 → 已有工作做到哪 → 还差什么 → 本课题补哪一块。最后一句直接指向研究问题。
+
+**产出** `BACKGROUND.md`:
+
+```markdown
+## 领域背景
+## 研究脉络
+### 脉络一
+- 代表工作(含标识符)
+- 共识
+- 分歧
+- 未解问题
+## 本课题的切入口
+## 文献清单
+| 序号 | 作者 | 年份 | 标题 | 出处 | 标识符 | 与本课题关系 |
+```
 
 闸门:
-- {kind: machine, check: min_size, file: BACKGROUND.md, bytes: 1500}
+```yaml
+- {kind: machine, check: min_size, file: BACKGROUND.md, bytes: 1800}
 - {kind: machine, check: min_entries, file: BACKGROUND.md, min: 15}
-- {kind: falsifiable_check, claim: 文献可溯源,每条有 PMID/DOI/arXiv ID}
+- {kind: falsifiable_check, claim: 每条文献有 DOI/PMID/arXiv 号或可检索的完整标题}
+- {kind: falsifiable_check, claim: 未核实的条目已标注,未混入正文引用}
+- {kind: semantic, claim: 脉络划分合理、切入口自然, verify_by: 用户验收}
+```
+
+文献量低于要求时,如实说明并按学校要求补;不靠编造凑数。
+
+---
 
 ### 步骤 2 — 研究问题与方案
 
-产出 PROPOSAL.md,标准结构:
+**操作:**
 
-1 研究问题
-2 核心主张
-3 方法概要
-4 实验/研究设计
-5 已有基础与条件
-6 预期成果
-7 可行性与风险
-8 进度安排
-9 参考文献
+1. **只留一个选题** — 候选方向常有八到十个,全留在文档里会让后文失焦。定下一个,其余归档到 `alternatives/` 并记一句为什么不用。这一步是**人工检查点**,由用户拍板。
 
-为什么只留一个选题: 候选方向往往有八到十个,全留在上下文里会污染工作记忆。定下一个,其余归档进 alternatives/,需要时再取。
+2. **按固定结构写** — 通用九节(学校有模板时以模板为准,把模板章节映射到这九节上):
+
+   ```markdown
+   ## 1 研究问题
+   ## 2 核心主张
+   ## 3 方法概要
+   ## 4 实验/研究设计
+   ## 5 已有基础与条件
+   ## 6 预期成果
+   ## 7 可行性与风险
+   ## 8 进度安排
+   ## 9 参考文献
+   ```
+
+3. **每节的写法:**
+
+   **研究问题** — 一句话说清"要回答什么",再补边界:研究什么、不研究什么(非目标)。问题要窄到可回答,宽泛的"研究 XX 的影响因素"要收成"在 Y 条件下 X 对 Z 的作用"。
+
+   **核心主张** — 2–3 条,每条是"可被证伪的判断",不是"我将研究 X"。写法:"在 … 条件下,X 会导致 Y",并注明用什么证据支持。
+
+   **方法概要** — 用什么方法回答上面的问题,为什么这个方法合适,替代方法为什么不用。人文社科写材料与论证路线,理工写模型与实验路线。
+
+   **实验/研究设计** — 数据集或材料来源、样本量、对照、评价指标、可能的混杂因素。人文社科写资料范围、分析框架、论证步骤。
+
+   **已有基础与条件** — 前期工作、数据可得性、设备与软件、合作条件。没有的如实写,不虚构。
+
+   **预期成果** — 论文、方法、数据、系统,分别写清形式与判断标准。
+
+   **可行性与风险** — 逐条列风险:数据拿不到、方法不收敛、时间不够,每条给应对。风险不写等于没想清楚。
+
+   **进度安排** — 按学期或月份排,给每个阶段一个可交付物(不是"继续研究")。
+
+4. **统一符号与术语** — 后文会用到的方法名、指标名在这里定死,不换说法。
+
+**产出** `PROPOSAL.md`
 
 闸门:
-- {kind: machine, check: min_size, file: PROPOSAL.md, bytes: 2500}
-- {kind: machine, check: regex, file: PROPOSAL.md, pattern: '##\s*\d+\s', min_matches: 6}
+```yaml
+- {kind: machine, check: min_size, file: PROPOSAL.md, bytes: 2800}
+- {kind: machine, check: regex, file: PROPOSAL.md, pattern: '^##\s*\d+', min_matches: 6}
+- {kind: falsifiable_check, claim: 每条核心主张都写了支持它的证据来源}
+- {kind: falsifiable_check, claim: 风险节至少列 3 条并各有应对}
 - {kind: semantic, claim: 研究问题可回答、可验证, verify_by: 用户验收}
+```
+
+**铁律**:预期成果不写成"预计发表 X 篇 SCI"这类无法由本研究保证的承诺;进度表不写没有交付物的阶段。
+
+---
 
 ### 步骤 3 — 技术路线图
 
-产出 figures/技术路线.png。用 graphviz 或 matplotlib 绘制:
+**操作:**
 
-示例(用 graphviz):
-from graphviz import Digraph
-dot = Digraph(comment='技术路线')
-dot.attr(rankdir='LR')
-dot.node('A', '数据收集')
-dot.node('B', '预处理')
-dot.node('C', '模型训练')
-dot.node('D', '结果验证')
-dot.edges(['AB', 'BC', 'CD'])
-dot.render('figures/技术路线', format='png', cleanup=True)
+1. **画主流程** — 从数据/材料到结论的完整链路,每框一个动作,不把两步塞进一个框。典型三栏:输入 → 处理 → 输出。
+
+2. **用代码画,不手绘** — graphviz 或 matplotlib,保证可重画、字号一致:
+
+   ```python
+   from graphviz import Digraph
+   dot = Digraph(comment='技术路线')
+   dot.attr(rankdir='LR', fontname='Microsoft YaHei')
+   dot.node('A', '数据获取', fontname='Microsoft YaHei')
+   dot.node('B', '预处理', fontname='Microsoft YaHei')
+   dot.node('C', '模型/分析', fontname='Microsoft YaHei')
+   dot.node('D', '验证', fontname='Microsoft YaHei')
+   dot.node('E', '结论', fontname='Microsoft YaHei')
+   dot.edges([('A','B'), ('B','C'), ('C','D'), ('D','E')])
+   dot.render('figures/技术路线', format='png', cleanup=True)
+   ```
+
+3. **图与第 4 节严格对应** — 图上的每个框都要能在"实验/研究设计"里找到对应描述;对不上的,要么改图,要么补描述。这是评审最常挑的错。
+
+4. **人文社科** — 画"论证结构图"或"研究框架图":问题 → 材料 → 分析维度 → 论点 → 结论,而不是套理工流程。
+
+5. **图内文字用中文时设置字体** — 否则中文变方框。
+
+**产出** `figures/技术路线.png`
 
 闸门:
+```yaml
 - {kind: machine, check: glob_count, glob: 'figures/*技术路线*.png', min: 1}
-- {kind: semantic, claim: 图中环节与 PROPOSAL.md 第4节一致, verify_by: 人眼}
+- {kind: falsifiable_check, claim: 图中每个环节在 PROPOSAL.md 第 4 节有对应描述}
+- {kind: semantic, claim: 无文字遮挡、无方框字, verify_by: 人眼}
+```
 
-### 步骤 4 — 导出
+---
 
-产出 PROPOSAL.docx。用 pandoc 转换:
+### 步骤 4 — 交付核对与导出
 
-pandoc PROPOSAL.md -o PROPOSAL.docx --reference-doc=template.docx
+**操作:**
 
-转换后检查项:
-- 公式是否正确渲染(可能转为图片)
-- 编号列表是否保持顺序
-- 表格是否跨页断行
-- 图片是否正常嵌入
+1. **核对学校/单位要求** — 逐项打勾,不要凭印象:
+
+   ```
+   [ ] 章节是否齐全(对照模板目录)
+   [ ] 字数/页数要求
+   [ ] 是否要求封面(指定模板)
+   [ ] 是否要求评议栏/审核表(常需留空白页)
+   [ ] 是否要求进度表(格式是否固定)
+   [ ] 参考文献格式(GB/T 7714 / APA / 学校自定)
+   [ ] 是否要求隐去个人信息
+   ```
+
+   没有模板时,明确告诉用户"未按学校模板核对",不假装合规。
+
+2. **转 Word** — 用 pandoc:
+
+   ```bash
+   pandoc PROPOSAL.md -o PROPOSAL.docx \
+     --reference-doc=template.docx \
+     --resource-path=.
+   ```
+
+   有学校模板时,先把模板的样式名对应好(标题 1/2/3、正文、图表标题),否则转换后全部走默认样式。
+
+3. **转换后逐页检查** — DOCX 转换有固定几个坑:
+
+   | 问题 | 处理 |
+   |------|------|
+   | 公式变成图片或丢失 | 复杂公式改用 Word 公式编辑器重录,或转 PDF 保留 |
+   | 编号列表重排 | 手工确认编号,必要时改成手动编号 |
+   | 表格跨页断行 | 设置"标题行重复",调整列宽 |
+   | 图片不嵌入 | 检查路径,用 `--resource-path` |
+   | 中文字体丢失 | 在模板里指定中文字体,不靠默认 |
+
+4. **套封面与表格** — 用学校模板原文件,不自制。封面信息(题目、姓名、学号、导师、日期)逐项核对。
+
+5. **导出 PDF 备一份** — 用于自查排版,Word 才是提交件。
+
+**产出** `PROPOSAL.docx`(及可选 `PROPOSAL.pdf`)
 
 闸门:
+```yaml
 - {kind: machine, check: required_files, files: [PROPOSAL.docx]}
-- {kind: semantic, claim: 转换后公式、编号、表格均正常, verify_by: 人眼查页}
+- {kind: machine, check: min_size, file: PROPOSAL.docx, bytes: 20000}
+- {kind: falsifiable_check, claim: 交付核对表逐项有结论(满足/不满足/不适用)}
+- {kind: semantic, claim: 公式、编号、表格、图片、封面均正常, verify_by: 人眼查页}
+```
+
+## 依赖关系
+
+```
+BACKGROUND.md → PROPOSAL.md → figures/技术路线.png → PROPOSAL.docx
+```
+
+- 改研究问题 → 方法、设计、路线图、进度全部重写
+- 改方法 → 路线图与设计节同步改
+- 换选题 → 整个流程重跑,旧版归档
+
+## 常见失效
+
+| 现象 | 原因 | 处理 |
+|------|------|------|
+| 文献被查出不存在 | 用记忆补全信息 | 回到步骤 1 逐条核验 |
+| 研究问题太宽 | 想覆盖太多 | 收窄到可在一篇论文内回答 |
+| 路线图与正文对不上 | 图先画、文后改 | 以正文为准重画 |
+| 转换后格式全乱 | 没用学校模板的样式 | 映射样式后重转 |
+| 评议栏位置错 | 手工插页 | 用模板原文件,只在指定处填内容 |
