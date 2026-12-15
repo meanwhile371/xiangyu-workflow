@@ -5,6 +5,8 @@ description: "Use when the user wants to start, resume, or dispatch any paper or
 
 # xiangyu-workflow — 工作流调度台
 
+架构图、流程图需要插图时，按 `workflows/data-figures.md` 第 3 步调用组件生图。
+
 ## 0. 它是什么
 
 一套常驻本机的工作流调度层。用户说「写数模」「写论文」「继续上次」,它负责选工作流、报进度、要确认、跑步骤、卡质量、落盘状态。

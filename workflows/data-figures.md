@@ -97,6 +97,10 @@
 
 ### 步骤 3 — 出图
 
+**架构图与流程图的插图（按需）：** 从技能根目录调用 `python scripts/xy_image.py component.txt component.png [reference.png]`（方括号表示可选草图；默认 `gpt-image-2.5-flare`）。只发无字组件描述和必要草图，不上传论文。可一次生成一张四宫格，再切分、检查并嵌入 HTML/SVG；文字、公式、连线和数据图仍由代码绘制。若调用失败，改用本地矢量组件并注明来源。
+
+可选配置：安装 Pillow，在本机设置 `ZHANGSAN_API_KEY`，可用 `ZHANGSAN_IMAGE_MODEL` 覆盖模型。仅在用户允许将组件素材发送给 `zhangsan.yun` 时调用；否则使用本地矢量图。
+
 **操作:**
 
 1. **按论点选图型** — 先判断,再画:
